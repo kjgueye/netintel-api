@@ -1,6 +1,6 @@
 # NetIntel
 
-Network intelligence API with 141 pay-per-call endpoints for DNS, SSL, WHOIS, email security, web fingerprinting, threat intelligence, and OSINT — powered by [x402](https://www.x402.org/) micropayments.
+Network intelligence API with 140 pay-per-call endpoints for DNS, SSL, WHOIS, email security, web fingerprinting, threat intelligence, and OSINT — powered by [x402](https://www.x402.org/) micropayments.
 
 **Discover & call NetIntel on Coinbase's [Agentic.Market ↗](https://agentic.market/services/netintel-dev)** — all endpoints, live pricing, and a one-paste agent SKILL.md. Also: [llms.txt](https://netintel.dev/llms.txt) · [x402 manifest](https://netintel.dev/.well-known/x402) · MCP: `npx -y netintel-mcp`
 
@@ -14,7 +14,7 @@ Network intelligence API with 141 pay-per-call endpoints for DNS, SSL, WHOIS, em
 | `/ssl/cert` | POST | $0.003 | SSL certificate check for any domain — issuer, subject, SANs, valid from/to, days until expiry… |
 | `/redirect/trace` | GET | $0.010 | Follows a URL through its full redirect chain (up to 20 hops), recording status codes, timing… |
 | `/security-headers/analyze` | GET | $0.010 | Fetches a URL and evaluates 10 security-critical response headers (CSP, HSTS… |
-| `/email-auth` | POST | $0.002 | Email deliverability & domain security check — validates SPF, DKIM (multi-selector), and DMARC… |
+| `/email-auth` | POST | $0.002 | SPF, DKIM and DMARC check for any domain: email deliverability and anti-spoofing audit that… |
 | `/cloud-fingerprint/analyze` | GET | $0.010 | Fingerprints a domain's cloud infrastructure — DNS records, HTTP headers, a TLS handshake and PTR… |
 | `/schema-parse/extract` | POST | $0.010 | Extract structured data from any unstructured text into your own JSON Schema — structured-data /… |
 | `/messages` | POST | $0.06 | OpenAI-compatible chat completions over x402, answered by Claude Sonnet 4.6 — send a messages array… |
@@ -31,7 +31,6 @@ Network intelligence API with 141 pay-per-call endpoints for DNS, SSL, WHOIS, em
 | `/openai/gpt-5-4-mini` | POST | $0.04 | Call OpenAI's gpt-5.4-mini via a single pay-per-call x402 endpoint — no OpenAI account or API key… |
 | `/openai/gpt-5-4-nano` | POST | $0.005 | Call OpenAI's gpt-5.4-nano via a single pay-per-call x402 endpoint — no OpenAI account or API key… |
 | `/openai/gpt-5-1` | POST | $0.15 | Call OpenAI's gpt-5.1 via a single pay-per-call x402 endpoint — no OpenAI account or API key… |
-| `/openai/gpt-5-nano` | POST | $0.005 | Call OpenAI's gpt-5-nano via a single pay-per-call x402 endpoint — no OpenAI account or API key… |
 | `/openai/gpt-5-2` | POST | $0.20 | Call OpenAI's gpt-5.2 via a single pay-per-call x402 endpoint — no OpenAI account or API key… |
 | `/openai/gpt-5-6-sol` | POST | $0.65 | Call OpenAI's gpt-5.6-sol via a single pay-per-call x402 endpoint — no OpenAI account or API key… |
 | `/openai/gpt-5-6-terra` | POST | $0.25 | Call OpenAI's gpt-5.6-terra via a single pay-per-call x402 endpoint — no OpenAI account or API key… |
@@ -44,8 +43,8 @@ Network intelligence API with 141 pay-per-call endpoints for DNS, SSL, WHOIS, em
 | `/extract/contact` | POST | $0.01 | Extract structured contact details from text, an email signature, or webpage text using Claude… |
 | `/extract/invoice` | POST | $0.02 | Extract structured data from invoice or receipt text — or directly from an invoice URL (PDF, HTML… |
 | `/pdf/parse` | POST | $0.005 | Parse a PDF to text and Markdown: send a PDF url or base64 file, get clean Markdown with paragraphs… |
-| `/extract/resume` | POST | $0.02 | Extract structured data from resume/CV text using Claude Haiku — returns name, contact info… |
-| `/extract/table` | POST | $0.02 | Extract tabular data from messy text or HTML using Claude Haiku — detects columns and rows in… |
+| `/extract/resume` | POST | $0.01 | Extract structured data from resume/CV text using Claude Haiku — returns name, contact info… |
+| `/extract/table` | POST | $0.01 | Extract tabular data from messy text or HTML using Claude Haiku — detects columns and rows in… |
 | `/markdown/clean` | POST | $0.03 | Convert messy HTML or text into clean, well-structured Markdown using Claude Haiku — strips… |
 | `/normalize/json` | POST | $0.05 | Conform messy or inconsistent JSON to a target schema using Claude Haiku — renames keys, coerces… |
 | `/text-to-json` | POST | $0.05 | Turn unstructured text into structured JSON matching a caller-supplied schema using Claude Haiku —… |
@@ -54,7 +53,7 @@ Network intelligence API with 141 pay-per-call endpoints for DNS, SSL, WHOIS, em
 | `/text/chunk` | POST | $0.001 | Split text into overlapping chunks for RAG ingestion — by characters or words, with configurable… |
 | `/text/stats` | GET | $0.001 | Instant text statistics — characters (with/without spaces), words, unique words, sentences… |
 | `/text/stats` | POST | $0.001 | Instant text statistics — characters (with/without spaces), words, unique words, sentences… |
-| `/translate/long` | POST | $0.02 | Translate up to 2000 words between languages using Claude Haiku — auto-detects source, supports 30+… |
+| `/translate/long` | POST | $0.01 | Translate up to 2000 words between languages using Claude Haiku — auto-detects source, supports 30+… |
 | `/translate/structured` | POST | $0.02 | Translate structured content — JSON, HTML, Markdown, templates, UI strings — without breaking… |
 | `/translate/batch` | POST | $0.05 | Translate many independent strings in one request — each with a caller ID preserved in the response… |
 | `/translate/short` | POST | $0.01 | Translate text between languages — text translation API for short content: translate a sentence… |
@@ -64,9 +63,9 @@ Network intelligence API with 141 pay-per-call endpoints for DNS, SSL, WHOIS, em
 | `/subnet/calc` | GET | $0.005 | Calculates IPv4/IPv6 subnet details from CIDR notation — network/broadcast, netmask, wildcard… |
 | `/dns-propagation/check` | GET | $0.030 | Query a domain's DNS record across 10 geographically distributed public resolvers simultaneously —… |
 | `/dnssec/validate` | GET | $0.030 | Validate a domain's DNSSEC configuration over DNS-over-HTTPS: DS records at the parent zone, DNSKEY… |
-| `/ip-blacklist/check` | GET | $0.050 | Check an IP address against 15 major DNS blacklists (Spamhaus, Barracuda, SORBS, etc.)… |
-| `/ip-reputation/analyze` | GET | $0.050 | IP reputation and malicious-IP check — screens an address against AbuseIPDB and AlienVault OTX… |
-| `/cron-parser/explain` | GET | $0.030 | Parse any cron expression into a human-readable explanation, validate its syntax, compute the next… |
+| `/ip-blacklist/check` | GET | $0.005 | Check an IP address against 15 major DNS blacklists (Spamhaus, Barracuda, SORBS, etc.)… |
+| `/ip-reputation/analyze` | GET | $0.005 | IP reputation and malicious-IP check — screens an address against AbuseIPDB and AlienVault OTX… |
+| `/cron-parser/explain` | GET | $0.002 | Parse any cron expression into a human-readable explanation, validate its syntax, compute the next… |
 | `/currency-exchange/convert` | GET | $0.010 | Convert any amount between 32 fiat currencies (live European Central Bank rates) and major… |
 | `/crypto/market` | GET | $0.005 | Structured live crypto market data for ~50 top assets in one JSON call: spot price and 24h… |
 | `/gas/price` | GET | $0.002 | Live gas prices across Base, Ethereum, Arbitrum, Optimism, and Polygon with USD cost estimates for… |
@@ -77,8 +76,8 @@ Network intelligence API with 141 pay-per-call endpoints for DNS, SSL, WHOIS, em
 | `/token/info` | GET | $0.02 | Full profile for any ERC-20 token by contract address — name, symbol, decimals, supply from the… |
 | `/wallet/balance` | GET | $0.005 | Token balance for any wallet — native coin, USDC and any ERC-20 on Base, Ethereum, or Solana, with… |
 | `/wallet/intel` | GET | $0.05 | Counterparty due-diligence for any Base or Ethereum wallet — age, funding origin, USDC flow… |
-| `/iban/validate` | GET | $0.005 | Validate any IBAN offline — mod-97 check digits, per-country structure, bank/branch extraction, and… |
-| `/iban/validate` | POST | $0.005 | Validate any IBAN offline — mod-97 check digits, per-country structure, bank/branch extraction, and… |
+| `/iban/validate` | GET | $0.002 | Validate any IBAN offline — mod-97 check digits, per-country structure, bank/branch extraction, and… |
+| `/iban/validate` | POST | $0.002 | Validate any IBAN offline — mod-97 check digits, per-country structure, bank/branch extraction, and… |
 | `/weather/current` | GET | $0.002 | Current weather for any city or lat/lon worldwide, plus a 3-day forecast — temperature, feels-like… |
 | `/weather/current` | POST | $0.002 | Current weather for any city or lat/lon worldwide, plus a 3-day forecast — temperature, feels-like… |
 | `/weather/forecast` | GET | $0.003 | Multi-day weather forecast for any city or lat/lon worldwide — up to 16 days of daily highs/lows… |
@@ -88,7 +87,7 @@ Network intelligence API with 141 pay-per-call endpoints for DNS, SSL, WHOIS, em
 | `/prediction/market` | GET | $0.003 | Full detail for ONE Polymarket prediction market by id or slug — question, description, every… |
 | `/prediction/market` | POST | $0.003 | Full detail for ONE Polymarket prediction market by id or slug — question, description, every… |
 | `/market/snapshot` | GET | $0.05 | One-call market briefing for agents — BTC/ETH/SOL spot + 24h moves, major fiat crosses (USD/EUR… |
-| `/convert` | GET | $0.01 | Convert any physical measurement — length, mass, volume, temperature, area, speed, pressure… |
+| `/convert` | GET | $0.002 | Convert any physical measurement — length, mass, volume, temperature, area, speed, pressure… |
 | `/money/parse` | POST | $0.01 | Normalize any messy money string into a typed decimal amount plus ISO 4217 currency — handles… |
 | `/json/repair` | POST | $0.02 | Repair malformed JSON into valid JSON — fixes code fences, trailing commas, single quotes, unquoted… |
 | `/schema/validate` | POST | $0.02 | Validate data against a supplied schema — checks required fields, nested objects, arrays, enums… |
@@ -105,16 +104,16 @@ Network intelligence API with 141 pay-per-call endpoints for DNS, SSL, WHOIS, em
 | `/lead/check` | GET | $0.005 | Check a sales lead before outreach — one call verifies the email address (syntax, MX… |
 | `/lead/check` | POST | $0.005 | Check a sales lead before outreach — one call verifies the email address (syntax, MX… |
 | `/og-scraper/extract` | GET | $0.010 | Fetch any public URL and extract structured metadata — Open Graph tags, Twitter Card tags… |
-| `/page-extract/read` | GET | $0.050 | Fetch any article or web page and extract clean readable text stripped of navigation, ads, and… |
+| `/page-extract/read` | GET | $0.003 | Fetch any article or web page and extract clean readable text stripped of navigation, ads, and… |
 | `/web/extract` | GET | $0.003 | Extract web content from any page or PDF as clean Markdown — web page text, HTML to Markdown for… |
 | `/phone-intel/analyze` | GET | $0.050 | Parse and validate any phone number in any format, identify its country and line type… |
-| `/robots-txt/analyze` | GET | $0.010 | Fetch and parse a domain's robots.txt file — returns all crawl rules by user-agent, sitemap URLs… |
+| `/robots-txt/analyze` | GET | $0.003 | Fetch and parse a domain's robots.txt file — returns all crawl rules by user-agent, sitemap URLs… |
 | `/rss-parser/fetch` | GET | $0.010 | Fetch and parse any RSS 2.0 or Atom feed URL and return structured articles with title, link… |
 | `/username-check/lookup` | GET | $0.030 | Check username availability across 20+ social platforms and developer sites simultaneously —… |
-| `/wayback/lookup` | GET | $0.010 | Query the Internet Archive Wayback Machine to check if a URL has ever been archived, get the… |
+| `/wayback/lookup` | GET | $0.003 | Query the Internet Archive Wayback Machine to check if a URL has ever been archived, get the… |
 | `/domain-age/check` | GET | $0.030 | Determine a domain's age from registration data and archival history — tries RDAP, then port-43… |
-| `/web/fetch` | GET | $0.003 | Fetch any URL and get the raw body back — JSON parsed, everything else as text — from safe… |
-| `/web/fetch` | POST | $0.003 | Fetch any URL and get the raw body back — JSON parsed, everything else as text — from safe… |
+| `/web/fetch` | GET | $0.003 | Fetch URL raw, or fetch JSON from an API: send any public URL and get the response body back — JSON… |
+| `/web/fetch` | POST | $0.003 | Fetch URL raw, or fetch JSON from an API: send any public URL and get the response body back — JSON… |
 | `/web/monitor` | GET | $0.003 | Monitor a web page for changes — fetch a URL, compare it with your previous check and return… |
 | `/web/monitor` | POST | $0.003 | Monitor a web page for changes — fetch a URL, compare it with your previous check and return… |
 | `/domain/watch` | GET | $0.005 | Monitor a domain for changes — DNS records, nameservers, MX, SPF and DMARC, TLS certificate and… |
@@ -124,16 +123,16 @@ Network intelligence API with 141 pay-per-call endpoints for DNS, SSL, WHOIS, em
 | `/web/search` | POST | $0.01 | Web search for AI agents — one query in, ranked live results out (title, url, published_date… |
 | `/exa/contents` | GET | $0.005 | Clean page text for up to 3 URLs in one call via Exa's index + live crawl — works on JS-rendered… |
 | `/exa/contents` | POST | $0.005 | Clean page text for up to 3 URLs in one call via Exa's index + live crawl — works on JS-rendered… |
-| `/exa/answer` | GET | $0.01 | Ask a question, get a direct answer grounded in a live web search, with numbered citations (title… |
-| `/exa/answer` | POST | $0.01 | Ask a question, get a direct answer grounded in a live web search, with numbered citations (title… |
+| `/exa/answer` | GET | $0.01 | Web answer with citations: ask a question, get a direct answer grounded in a live web search, with… |
+| `/exa/answer` | POST | $0.01 | Web answer with citations: ask a question, get a direct answer grounded in a live web search, with… |
 | `/github-intel/analyze` | GET | $0.030 | Fetch public metadata for any GitHub repository — stars, forks, open issues, language breakdown… |
 | `/github-intel/analyze` | POST | $0.030 | Fetch public metadata for any GitHub repository — stars, forks, open issues, language breakdown… |
-| `/holidays/check` | GET | $0.005 | Look up public holidays for any country and year, check whether a specific date is a holiday, and… |
+| `/holidays/check` | GET | $0.002 | Look up public holidays for any country and year, check whether a specific date is a holiday, and… |
 | `/ip-geo/locate` | GET | $0.002 | IP geolocation lookup (geoip / IP location API) — geolocate any IPv4 or IPv6 address to city… |
-| `/jwt-inspector/decode` | GET | $0.005 | Decode and inspect any JWT token — extracts header algorithm, payload claims, expiry status… |
+| `/jwt-inspector/decode` | GET | $0.002 | Decode and inspect any JWT token — extracts header algorithm, payload claims, expiry status… |
 | `/lang-detect/analyze` | POST | $0.005 | Detect the language of any text input using stopword-set matching and Unicode script analysis —… |
 | `/npm-intel/analyze` | GET | $0.010 | Fetch metadata for any npm package — download counts, latest version, version count… |
-| `/sitemap-parser/fetch` | GET | $0.010 | Fetch and parse any XML sitemap or sitemap index file — returns URLs with their priority, change… |
+| `/sitemap-parser/fetch` | GET | $0.003 | Fetch and parse any XML sitemap or sitemap index file — returns URLs with their priority, change… |
 | `/url-safety/check` | GET | $0.010 | Check a URL against URLhaus malware database and heuristic phishing pattern analysis — returns… |
 | `/bulk-domain/check` | POST | $0.100 | Check availability of many domain names across multiple TLDs in a single call — submit up to 50… |
 | `/domain-appraise/estimate` | GET | $0.030 | Estimate the market value tier of a domain name using transparent heuristics — length, TLD premium… |
@@ -144,7 +143,7 @@ Network intelligence API with 141 pay-per-call endpoints for DNS, SSL, WHOIS, em
 | `/typosquat/scan` | GET | $0.050 | Generate common typo and look-alike variations of a domain and check which are already registered —… |
 | `/domain-due-diligence` | GET | $0.20 | One call combines domain availability, heuristic value appraisal, and TLD pricing into a single… |
 | `/domain-report/full` | GET | $0.25 | One premium call returns a complete six-part domain profile — DNS records, SSL certificate, WHOIS… |
-| `/domain/vendor-risk` | POST | $0.10 | Composite 0-100 trust/risk score for a domain in one call — blends domain age, SSL/TLS, DNS health… |
+| `/domain/vendor-risk` | POST | $0.05 | Composite 0-100 trust/risk score for a domain in one call — blends domain age, SSL/TLS, DNS health… |
 | `/domain/vet` | POST | $0.20 | Vet and pick a domain in one call — give candidate names, get back a ranked verdict on which to use… |
 | `/email-report/full` | GET | $0.15 | One call combines domain email authentication (SPF/DKIM/DMARC), email-address intelligence… |
 | `/ip-report/full` | GET | $0.20 | One premium call returns a complete five-part IP profile — geolocation, ASN/network ownership… |
