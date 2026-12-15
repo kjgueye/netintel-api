@@ -14539,7 +14539,7 @@
         "tags": [
           "url-safety"
         ],
-        "description": "Check a URL against URLhaus malware database and heuristic phishing pattern analysis — returns threat classification, malware family if known, threat confidence, and risk score so agents can screen links before following them or sharing them in automated workflows.",
+        "description": "Check a URL against Google Web Risk, Google's live unsafe-URL list for malware, phishing and unwanted software, plus heuristic phishing pattern analysis — returns threat classification, Google's threat types when listed, confidence, and risk score so agents can screen links before following or sharing them. If the lookup fails you get a 503 and are not charged, never a false clean.",
         "parameters": [
           {
             "name": "url",
@@ -14566,7 +14566,7 @@
         "x-guidance": {
           "approvalRequirement": "APPROVAL_REQUIREMENT_NOT_REQUIRED",
           "costObservedUsd": "0.010000",
-          "outputShape": "url, in_urlhaus, urlhaus_status, threat_type, malware_families, blacklisted_gsb, blacklisted_surbl, heuristic_flags, threat_classification, confidence, urlhaus_reference, score, grade, findings"
+          "outputShape": "url, reputation_sources, blacklisted_gsb, web_risk_threat_types, in_urlhaus, urlhaus_status, threat_type, malware_families, blacklisted_surbl, spamhaus_dbl, heuristic_flags, threat_classification, confidence, urlhaus_reference, score, grade, findings"
         },
         "responses": {
           "200": {
@@ -14579,8 +14579,44 @@
                     "url": {
                       "type": "string"
                     },
+                    "reputation_sources": {
+                      "type": "array",
+                      "description": "Reputation feeds that answered for this verdict (never empty: no feed, no verdict, 503)",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "enum": [
+                              "google_web_risk",
+                              "urlhaus"
+                            ]
+                          },
+                          "listed": {
+                            "type": "boolean"
+                          }
+                        }
+                      }
+                    },
+                    "blacklisted_gsb": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ],
+                      "description": "On Google's unsafe-URL list (via Web Risk); null if Web Risk was not consulted"
+                    },
+                    "web_risk_threat_types": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
                     "in_urlhaus": {
-                      "type": "boolean"
+                      "type": [
+                        "boolean",
+                        "null"
+                      ],
+                      "description": "Null if URLhaus was not consulted"
                     },
                     "urlhaus_status": {
                       "type": [
@@ -14600,11 +14636,17 @@
                         "type": "string"
                       }
                     },
-                    "blacklisted_gsb": {
-                      "type": "boolean"
-                    },
                     "blacklisted_surbl": {
-                      "type": "boolean"
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "spamhaus_dbl": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "heuristic_flags": {
                       "type": "array",
@@ -14638,12 +14680,20 @@
                 },
                 "example": {
                   "url": "https://example.com/page",
-                  "in_urlhaus": false,
+                  "reputation_sources": [
+                    {
+                      "source": "google_web_risk",
+                      "listed": false
+                    }
+                  ],
+                  "blacklisted_gsb": false,
+                  "web_risk_threat_types": [],
+                  "in_urlhaus": null,
                   "urlhaus_status": null,
                   "threat_type": null,
                   "malware_families": [],
-                  "blacklisted_gsb": false,
-                  "blacklisted_surbl": false,
+                  "blacklisted_surbl": null,
+                  "spamhaus_dbl": null,
                   "urlhaus_reference": null,
                   "heuristic_flags": [],
                   "threat_classification": "clean",
@@ -16471,7 +16521,7 @@
         "tags": [
           "url-safety"
         ],
-        "description": "One call vets a URL end to end — traces its full redirect chain, checks it against the URLhaus malware database plus phishing heuristics, audits its security headers, and inspects its SSL certificate — concurrent with graceful partial-failure handling, so agents get a complete safety verdict before following a link.",
+        "description": "One call vets a URL end to end — traces its full redirect chain, checks it against Google Web Risk's live unsafe-URL list plus phishing heuristics, audits its security headers, and inspects its SSL certificate — concurrent with graceful partial-failure handling, so agents get a complete safety verdict before following a link.",
         "parameters": [
           {
             "name": "url",
@@ -16555,7 +16605,15 @@
                     },
                     "malware": {
                       "available": true,
-                      "in_urlhaus": false,
+                      "reputation_sources": [
+                        {
+                          "source": "google_web_risk",
+                          "listed": false
+                        }
+                      ],
+                      "blacklisted_gsb": false,
+                      "web_risk_threat_types": [],
+                      "in_urlhaus": null,
                       "threat_classification": "clean",
                       "heuristic_flags": []
                     },

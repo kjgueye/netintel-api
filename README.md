@@ -133,7 +133,7 @@ Network intelligence API with 140 pay-per-call endpoints for DNS, SSL, WHOIS, em
 | `/lang-detect/analyze` | POST | $0.005 | Detect the language of any text input using stopword-set matching and Unicode script analysis —… |
 | `/npm-intel/analyze` | GET | $0.010 | Fetch metadata for any npm package — download counts, latest version, version count… |
 | `/sitemap-parser/fetch` | GET | $0.003 | Fetch and parse any XML sitemap or sitemap index file — returns URLs with their priority, change… |
-| `/url-safety/check` | GET | $0.010 | Check a URL against URLhaus malware database and heuristic phishing pattern analysis — returns… |
+| `/url-safety/check` | GET | $0.010 | Check a URL against Google Web Risk, Google's live unsafe-URL list for malware, phishing and… |
 | `/bulk-domain/check` | POST | $0.100 | Check availability of many domain names across multiple TLDs in a single call — submit up to 50… |
 | `/domain-appraise/estimate` | GET | $0.030 | Estimate the market value tier of a domain name using transparent heuristics — length, TLD premium… |
 | `/domain-report/analyze` | GET | $0.100 | One call returns a complete intelligence profile for a domain — WHOIS registration, DNS records… |
@@ -147,7 +147,7 @@ Network intelligence API with 140 pay-per-call endpoints for DNS, SSL, WHOIS, em
 | `/domain/vet` | POST | $0.20 | Vet and pick a domain in one call — give candidate names, get back a ranked verdict on which to use… |
 | `/email-report/full` | GET | $0.15 | One call combines domain email authentication (SPF/DKIM/DMARC), email-address intelligence… |
 | `/ip-report/full` | GET | $0.20 | One premium call returns a complete five-part IP profile — geolocation, ASN/network ownership… |
-| `/url-safety/full` | GET | $0.15 | One call vets a URL end to end — traces its full redirect chain, checks it against the URLhaus… |
+| `/url-safety/full` | GET | $0.15 | One call vets a URL end to end — traces its full redirect chain, checks it against Google Web… |
 
 ## Usage
 
